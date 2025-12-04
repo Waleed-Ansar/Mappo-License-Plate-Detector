@@ -1,7 +1,5 @@
 import cv2
 import re
-import os
-import tempfile
 import numpy as np
 from ultralytics import YOLO
 from paddleocr import PaddleOCR
@@ -52,3 +50,4 @@ class NumberPlateReader():
 
 
         return None
+

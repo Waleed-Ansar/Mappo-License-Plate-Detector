@@ -32,5 +32,6 @@ class API():
             except Exception as e:
                 response.success = False
                 response.number = None
-                response.error = str(e)  # Add this field in your model
+                response.error = str(e)
                 return response
+

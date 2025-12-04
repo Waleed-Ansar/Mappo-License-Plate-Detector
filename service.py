@@ -10,7 +10,7 @@ from paddleocr import PaddleOCR
 class NumberPlateReader():
 
     def __init__(self):
-        self.model = YOLO("model/weights/best.pt")
+        self.model = YOLO("best.pt")
         self.ocr = PaddleOCR(use_angle_cls=False, lang='en')
 
 
@@ -45,10 +45,10 @@ class NumberPlateReader():
                 scores = res[0]["rec_scores"]
 
                 if len(scores) < 2:
-                    print(len(scores))
                     if scores[0] > 0.90:
                         num = " ".join(num)
                         number = re.sub(r'[^a-zA-Z0-9]', '', num)
                         return number
+
 
         return None

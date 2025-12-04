@@ -1,0 +1,9 @@
+pydantic
+fastapi
+typing
+uvicorn
+opencv-python
+numpy
+ultralytics
+paddleocr
+paddlepaddle

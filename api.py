@@ -35,3 +35,6 @@ class API():
                 response.error = str(e)
                 return response
 
+        @self.router.get("/health")
+        async def health_check():
+            return {"Health": "OK"}

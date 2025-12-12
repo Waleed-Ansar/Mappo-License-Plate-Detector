@@ -1,7 +1,6 @@
 import cv2
 import numpy as np
 from PIL import Image
-import matplotlib.pyplot as plt
 from ultralytics import YOLO
 from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 import re
@@ -23,6 +22,7 @@ class NumberPlateReader():
     async def clean_text(self, text):
         if not text:
             return None
+
         text = text.upper()
         text = re.sub(r"[^A-Z0-9]", "", text)
         return text if text else None
@@ -30,9 +30,7 @@ class NumberPlateReader():
     async def run_trocr(self, image_np):
         pil_img = Image.fromarray(image_np)
 
-        pixel_values = self.processor(
-            pil_img, return_tensors="pt"
-        ).pixel_values.to(self.device)
+        pixel_values = self.processor(pil_img, return_tensors="pt").pixel_values.to(self.device)
 
         generated_ids = self.ocr_model.generate(
             pixel_values,
@@ -41,9 +39,7 @@ class NumberPlateReader():
             early_stopping=True
         )
 
-        text = self.processor.batch_decode(
-            generated_ids, skip_special_tokens=True
-        )[0]
+        text = self.processor.batch_decode(generated_ids, skip_special_tokens=True)[0]
 
         return await self.clean_text(text)
 

@@ -4,6 +4,12 @@ typing
 uvicorn
 opencv-python
 numpy
+pillow
 ultralytics
-paddleocr
-paddlepaddle
+torch
+re
+transformers
+python-multipart
+torchvision
+torchaudio
+pymupdf

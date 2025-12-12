@@ -1,6 +1,8 @@
 from fastapi import APIRouter, UploadFile, File
 from model import API_Response_Model
 from service import NumberPlateReader
+import numpy as np
+import cv2
 
 
 class API():
@@ -15,8 +17,10 @@ class API():
             response = API_Response_Model()
 
             try:
-                image = await file.read()
-                result = await self.NPR.read_number_plate(image)
+                file_bytes = await file.read()
+                npimg = np.frombuffer(file_bytes, dtype=np.uint8)
+                image = cv2.imdecode(npimg, cv2.IMREAD_COLOR)
+                result = await self.NPR.recognize_plate(image)
                 
                 if result == None:
                     response.success = False
